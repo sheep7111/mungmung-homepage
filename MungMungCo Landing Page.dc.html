@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#222222"/><text x="60" y="38" text-anchor="middle" font-family="serif" font-size="11" fill="#E5C09D" letter-spacing="2">MUNG MUNG</text><text x="60" y="52" text-anchor="middle" font-family="serif" font-size="11" fill="#E5C09D" letter-spacing="2">&amp; CO.</text><circle cx="95" cy="44" r="12" fill="#E8883A"/></svg></template>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; color: #222222; min-width: 1280px; overflow-x: hidden; }
+    a { text-decoration: none; }
+    button { cursor: pointer; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link:hover { color: #E8883A !important; transition: color 0.2s; }
+    .btn-primary:hover { background: #333 !important; }
+    .btn-ghost:hover { background: rgba(107,89,73,0.08) !important; }
+    .animate { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .animate.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</helmet>
+
+<!-- ────────────────────────────────────────── -->
+<!-- HEADER                                    -->
+<!-- ────────────────────────────────────────── -->
+<header data-screen-label="Header" style="position:fixed;top:0;left:0;right:0;z-index:200;background:#222222;height:72px;display:flex;align-items:center;padding:0 64px;border-bottom:1px solid rgba(229,192,157,0.12);">
+
+  <!-- Logo -->
+  <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+    <!-- Dog character SVG -->
+    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floppy ear: top of head, droops LEFT -->
+      <path d="M30 15 C28 6, 6 8, 6 21 C6 30, 20 31, 26 25 Z" fill="#E8883A"></path>
+      <!-- Head (right-center) -->
+      <circle cx="32" cy="28" r="14" fill="#E8883A"></circle>
+      <!-- Body below -->
+      <ellipse cx="34" cy="44" rx="10" ry="7" fill="#E8883A"></ellipse>
+      <!-- Eyes: two small close circles -->
+      <circle cx="27" cy="25" r="2.2" fill="#111111"></circle>
+      <circle cx="34" cy="25" r="2.2" fill="#111111"></circle>
+      <!-- Nose: big oval -->
+      <ellipse cx="30" cy="32" rx="5.5" ry="4" fill="#111111"></ellipse>
+    </svg>
+    <div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;color:#E5C09D;letter-spacing:3px;line-height:1.1;">MUNG MUNG &amp; CO.</div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;font-style:italic;color:rgba(229,192,157,0.68);letter-spacing:2.5px;margin-top:4px;">Every Day is Special</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav style="display:flex;align-items:center;gap:44px;margin-left:auto;">
+    <a href="#brand" class="nav-link" style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:400;color:rgba(229,192,157,0.8);letter-spacing:1px;">브랜드</a>
+    <a href="#philosophy" class="nav-link" style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:400;color:rgba(229,192,157,0.8);letter-spacing:1px;">철학</a>
+    <a href="#product" class="nav-link" style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:400;color:rgba(229,192,157,0.8);letter-spacing:1px;">제품</a>
+    <a href="#story" class="nav-link" style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:400;color:rgba(229,192,157,0.8);letter-spacing:1px;">이야기</a>
+    <div style="width:1px;height:18px;background:rgba(229,192,157,0.22);"></div>
+    <!-- Person -->
+    <button style="background:none;border:none;padding:4px;display:flex;align-items:center;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E5C09D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+      </svg>
+    </button>
+    <!-- Cart -->
+    <button style="background:none;border:none;padding:4px;display:flex;align-items:center;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E5C09D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 01-8 0"></path>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ────────────────────────────────────────── -->
+<!-- HERO                                       -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Hero" id="hero" style="min-height:100vh;display:flex;padding-top:72px;background:#F8F3EA;">
+
+  <!-- LEFT: Copy -->
+  <div style="flex:0 0 54%;display:flex;flex-direction:column;justify-content:center;padding:80px 56px 60px 80px;">
+
+    <!-- Brand tag -->
+    <div class="animate" style="display:flex;align-items:center;gap:14px;margin-bottom:44px;">
+      <div style="width:32px;height:0.5px;background:#6B5949;"></div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Daily Pet Care</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="animate" style="font-family:'Noto Serif KR',serif;font-size:66px;font-weight:400;line-height:1.32;color:#222222;margin-bottom:32px;word-break:keep-all;text-wrap:pretty;">
+      함께하는 일상을<br>
+      <em style="font-style:normal;color:#E5C09D;">더 따뜻하게,</em><br>
+      멍멍앤코.
+    </h1>
+
+    <!-- Description -->
+    <p class="animate" style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:300;line-height:2.0;color:#5c5c5c;margin-bottom:48px;max-width:420px;word-break:keep-all;">
+      멍멍앤코는 반려견의 피부와 생활 환경을 생각한<br>
+      순한 데일리 클렌징 브랜드입니다.<br>
+      매일 닿는 세정 제품부터 더 편안하게 시작합니다.
+    </p>
+
+    <!-- CTAs -->
+    <div class="animate" style="display:flex;align-items:center;gap:16px;margin-bottom:52px;">
+      <button class="btn-primary" style="background:#222222;color:#E5C09D;border:none;padding:16px 36px;font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:400;letter-spacing:0.5px;transition:background 0.2s;">
+        제품 둘러보기 →
+      </button>
+      <button class="btn-ghost" style="background:transparent;color:#222222;border:1px solid #6B5949;padding:15px 30px;font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:400;letter-spacing:0.5px;transition:background 0.2s;">
+        브랜드 이야기 보기
+      </button>
+    </div>
+
+    <!-- Product card (horizontal, below CTAs) -->
+    <div class="animate" style="display:flex;align-items:center;gap:20px;background:#ffffff;border:1px solid #EDE6DC;padding:16px 20px;max-width:420px;">
+      <div style="width:80px;height:80px;flex-shrink:0;overflow:hidden;">
+        <img src="uploads/ElementX 2.JPG" alt="멍멍앤코 X ElementX 펫 솝" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></img>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;color:#6B5949;text-transform:uppercase;margin-bottom:6px;">New Arrival</div>
+        <div style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:500;color:#222;margin-bottom:4px;">펫 데일리 솝</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:2px;color:#E8883A;">멍멍앤코 × Element X</div>
+      </div>
+      <div style="margin-left:auto;flex-shrink:0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5949" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div style="margin-top:44px;display:flex;align-items:center;gap:12px;">
+      <div style="width:1px;height:40px;background:#6B5949;opacity:0.45;"></div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:3.5px;color:#6B5949;opacity:0.55;text-transform:uppercase;">Scroll</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Lifestyle photo — fully unobstructed -->
+  <div style="flex:0 0 46%;position:relative;overflow:hidden;">
+    <img src="uploads/2_모바일.png" alt="반려견과 따뜻한 일상" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 65%;display:block;"></img>
+    <!-- subtle left-edge fade to blend with ivory left panel -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(248,243,234,0.28) 0%, rgba(248,243,234,0) 22%);pointer-events:none;"></div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────── -->
+<!-- CORE VALUES                                -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Core Values" id="brand" style="background:#ffffff;padding:92px 80px;">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;align-items:start;">
+
+    <!-- Value 1 -->
+    <div class="animate" style="text-align:center;padding:16px 52px;">
+      <div style="width:52px;height:52px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+          <circle cx="23" cy="23" r="21" stroke="#E5C09D" strokeWidth="0.8"></circle>
+          <path d="M23 10C23 10 13 22 13 28C13 33.5 17.5 37 23 37C28.5 37 33 33.5 33 28C33 22 23 10 23 10Z" fill="#E5C09D" fillOpacity="0.75"></path>
+        </svg>
+      </div>
+      <h3 style="font-family:'Noto Serif KR',serif;font-size:28px;font-weight:500;color:#222222;margin-bottom:16px;">순한 세정</h3>
+      <p style="font-family:'Noto Sans KR',sans-serif;font-size:22px;font-weight:300;color:#6B5949;line-height:1.9;">민감한 피부도 안심</p>
+    </div>
+
+    <div style="background:rgba(107,89,73,0.16);align-self:stretch;margin:8px 0;"></div>
+
+    <!-- Value 2 -->
+    <div class="animate" style="text-align:center;padding:16px 52px;">
+      <div style="width:52px;height:52px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+          <circle cx="23" cy="23" r="21" stroke="#E5C09D" strokeWidth="0.8"></circle>
+          <path d="M14 33C14 33 18 15 33 15C33 15 33 33 14 33Z" fill="#E5C09D" fillOpacity="0.75"></path>
+          <path d="M23.5 24L14 33" stroke="#6B5949" strokeWidth="0.8" opacity="0.55"></path>
+        </svg>
+      </div>
+      <h3 style="font-family:'Noto Serif KR',serif;font-size:28px;font-weight:500;color:#222222;margin-bottom:16px;">잔여물 최소화</h3>
+      <p style="font-family:'Noto Sans KR',sans-serif;font-size:22px;font-weight:300;color:#6B5949;line-height:1.9;">깨끗하고 산뜻하게</p>
+    </div>
+
+    <div style="background:rgba(107,89,73,0.16);align-self:stretch;margin:8px 0;"></div>
+
+    <!-- Value 3 -->
+    <div class="animate" style="text-align:center;padding:16px 40px;">
+      <div style="width:52px;height:52px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+          <circle cx="23" cy="23" r="21" stroke="#E5C09D" strokeWidth="0.8"></circle>
+          <path d="M23 34C23 34 11 25 11 17C11 13 14 11 17.5 11C20 11 22 12.5 23 14C24 12.5 26 11 28.5 11C32 11 35 13 35 17C35 25 23 34 23 34Z" fill="#E5C09D" fillOpacity="0.75"></path>
+        </svg>
+      </div>
+      <h3 style="font-family:'Noto Serif KR',serif;font-size:28px;font-weight:500;color:#222222;margin-bottom:16px;word-break:keep-all;">반려견과 보호자를 위한<br>감성 케어</h3>
+      <p style="font-family:'Noto Sans KR',sans-serif;font-size:22px;font-weight:300;color:#6B5949;line-height:1.9;">매일의 교감을 더 소중하게</p>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────── -->
+<!-- PHILOSOPHY                                 -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Philosophy" id="philosophy" style="background:#F8F3EA;padding:120px 80px 0;">
+  <div style="max-width:820px;margin:0 auto;text-align:center;">
+
+    <div class="animate" style="display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:44px;">
+      <div style="width:44px;height:0.5px;background:#6B5949;"></div>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Our Philosophy</span>
+      <div style="width:44px;height:0.5px;background:#6B5949;"></div>
+    </div>
+
+    <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:42px;font-weight:400;line-height:1.65;color:#222222;margin-bottom:32px;word-break:keep-all;">
+      피부와 환경, 그리고 마음까지<br>함께 돌봅니다.
+    </h2>
+
+    <p class="animate" style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:300;line-height:2.1;color:#5c5c5c;margin-bottom:56px;word-break:keep-all;">
+      멍멍앤코는 반려견의 피부와 생활 환경은 물론,<br>
+      보호자의 마음까지 편안해지는 일상을 만듭니다.
+    </p>
+
+    <div style="width:56px;height:0.5px;background:#E5C09D;margin:0 auto;"></div>
+  </div>
+
+  <!-- Wide lifestyle photo -->
+  <div style="max-width:1280px;margin:72px auto 0;height:540px;overflow:hidden;position:relative;">
+    <img src="uploads/목욕.png" alt="멍멍앤코와 함께하는 따뜻한 순간들" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;"></img>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(248,243,234,0.18) 0%, transparent 20%, transparent 80%, rgba(255,255,255,0.1) 100%);"></div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────── -->
+<!-- PRODUCT                                    -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Product" id="product" style="background:#ffffff;padding:120px 80px;">
+  <div style="max-width:1240px;margin:0 auto;display:flex;gap:88px;align-items:center;">
+
+    <!-- LEFT: Product photo -->
+    <div style="flex:0 0 46%;min-height:540px;overflow:hidden;position:relative;">
+      <img src="uploads/ElementX.JPG" alt="멍멍앤코 X ElementX 제품 플랫레이" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></img>
+    </div>
+
+        <!-- RIGHT: Text -->
+    <div style="flex:1;">
+      <div class="animate" style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+        <div style="width:32px;height:0.5px;background:#6B5949;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Our Product</span>
+      </div>
+
+      <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:42px;font-weight:400;line-height:1.58;color:#222222;margin-bottom:28px;word-break:keep-all;">
+        매일의 세정,<br>더 순하고 더 편안하게.
+      </h2>
+
+      <p class="animate" style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:300;line-height:2.0;color:#5c5c5c;margin-bottom:40px;word-break:keep-all;">
+        멍멍앤코 펫 솝으로 시작하는<br>건강한 데일리 케어 루틴.
+      </p>
+
+      <div style="width:100%;height:0.5px;background:#EDE6DC;margin-bottom:36px;"></div>
+
+      <!-- Features -->
+      <div style="display:flex;flex-direction:column;gap:22px;margin-bottom:52px;">
+        <div style="display:flex;align-items:flex-start;gap:18px;">
+          <div style="width:7px;height:7px;border-radius:50%;background:#E8883A;flex-shrink:0;margin-top:5px;"></div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:500;color:#222;margin-bottom:5px;">자연 유래 성분</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:300;color:#7a7a7a;line-height:1.7;word-break:keep-all;">민감한 피부에도 안심하고 사용할 수 있는 순한 원료만을 엄선합니다.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:18px;">
+          <div style="width:7px;height:7px;border-radius:50%;background:#E8883A;flex-shrink:0;margin-top:5px;"></div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:500;color:#222;margin-bottom:5px;">수제 고체비누 방식</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:300;color:#7a7a7a;line-height:1.7;word-break:keep-all;">불필요한 합성 계면활성제 없이 깨끗하고 산뜻한 세정감을 선사합니다.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:18px;">
+          <div style="width:7px;height:7px;border-radius:50%;background:#E8883A;flex-shrink:0;margin-top:5px;"></div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:500;color:#222;margin-bottom:5px;">95g 원형 솝 디자인</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:300;color:#7a7a7a;line-height:1.7;word-break:keep-all;">손에 편안하게 잡히는 크기와 형태, 사용할수록 애착이 가는 디자인.</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="background:#222222;color:#E5C09D;border:none;padding:18px 44px;font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:400;letter-spacing:0.5px;transition:background 0.2s;">
+        구매하기 →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────── -->
+<!-- BATH SCENE -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Bath Scene" style="background:#F8F3EA;padding:100px 80px;">
+  <div style="max-width:1240px;margin:0 auto;display:flex;gap:80px;align-items:center;">
+
+    <!-- LEFT: Dog bath photo -->
+    <div style="flex:0 0 50%;overflow:hidden;border-radius:2px;box-shadow:0 24px 64px rgba(0,0,0,0.1);align-self:flex-start;">
+      <img src="uploads/pasted-1782744232690-0.png" alt="강아지 목욕 장면" style="width:100%;height:auto;display:block;"></img>
+    </div>
+
+    <!-- RIGHT: Copy -->
+    <div style="flex:1;">
+      <div class="animate" style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+        <div style="width:32px;height:0.5px;background:#6B5949;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Bath Routine</span>
+      </div>
+      <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:42px;font-weight:400;line-height:1.6;color:#222;margin-bottom:24px;word-break:keep-all;">
+        목욕 시간을<br>더 특별하게.
+      </h2>
+      <p class="animate" style="font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:300;line-height:2.1;color:#5c5c5c;margin-bottom:44px;word-break:keep-all;">
+        멍멍앤코 펫 솝 하나로<br>
+        거품 가득 부드러운 목욕 시간.<br>
+        반려견도, 보호자도 기분 좋은 루틴.
+      </p>
+      <!-- Feature chips -->
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;">
+        <div style="padding:10px 22px;border:1px solid #E5C09D;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;letter-spacing:0.5px;">🫧 풍성한 거품</div>
+        <div style="padding:10px 22px;border:1px solid #E5C09D;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;letter-spacing:0.5px;">🌿 저자극 성분</div>
+        <div style="padding:10px 22px;border:1px solid #E5C09D;font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;letter-spacing:0.5px;">💧 산뜻한 헹굼</div>
+      </div>
+      <button class="btn-primary" style="background:#222222;color:#E5C09D;border:none;padding:18px 44px;font-family:'Noto Sans KR',sans-serif;font-size:18px;font-weight:400;letter-spacing:0.5px;transition:background 0.2s;">
+        제품 자세히 보기 →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Reviews" style="background:#ffffff;padding:112px 80px;">
+  <div style="max-width:1240px;margin:0 auto;">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:72px;">
+      <div class="animate" style="display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:28px;">
+        <div style="width:44px;height:0.5px;background:#6B5949;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Reviews</span>
+        <div style="width:44px;height:0.5px;background:#6B5949;"></div>
+      </div>
+      <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:40px;font-weight:400;line-height:1.6;color:#222222;word-break:keep-all;">
+        멍멍앤코를 사용한 보호자들의 이야기
+      </h2>
+    </div>
+
+    <!-- Stars summary bar -->
+    <div class="animate" style="display:flex;align-items:center;justify-content:center;gap:32px;margin-bottom:64px;padding:32px;background:#F8F3EA;">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:#222;line-height:1;">4.9</div>
+        <div style="display:flex;gap:4px;justify-content:center;margin:8px 0;">
+          <span style="color:#E8883A;font-size:20px;">★</span><span style="color:#E8883A;font-size:20px;">★</span><span style="color:#E8883A;font-size:20px;">★</span><span style="color:#E8883A;font-size:20px;">★</span><span style="color:#E8883A;font-size:20px;">★</span>
+        </div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:300;color:#6B5949;">평균 별점</div>
+      </div>
+      <div style="width:0.5px;height:64px;background:#E5C09D;"></div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:#222;line-height:1;">247</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:300;color:#6B5949;margin-top:16px;">누적 리뷰</div>
+      </div>
+      <div style="width:0.5px;height:64px;background:#E5C09D;"></div>
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:#222;line-height:1;">98%</div>
+        <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:300;color:#6B5949;margin-top:16px;">재구매 의향</div>
+      </div>
+    </div>
+
+    <!-- Review cards grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
+
+      <!-- Review 1 -->
+      <div class="animate" style="background:#F8F3EA;padding:36px 32px;border-top:2px solid #E5C09D;position:relative;">
+        <div style="display:flex;gap:3px;margin-bottom:20px;">
+          <span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span>
+        </div>
+        <p style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#222;line-height:1.7;margin-bottom:16px;word-break:keep-all;">
+          "처음 써봤는데 거품이 정말<br>풍성하게 나서 깜짝 놀랐어요."
+        </p>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:300;color:#6B5949;line-height:1.8;word-break:keep-all;">
+          민감한 피부를 가진 아이인데도 전혀 트러블 없이 깨끗하게 씻겼어요. 향도 은은하고 좋아요.
+        </p>
+        <div style="margin-top:24px;padding-top:20px;border-top:0.5px solid rgba(107,89,73,0.2);display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#E5C09D;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:#222;font-weight:600;">김</span>
+          </div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:#222;">김지연 님</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:300;color:#6B5949;">포메라니안 3살 보호자</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="animate" style="background:#F8F3EA;padding:36px 32px;border-top:2px solid #E5C09D;position:relative;">
+        <div style="display:flex;gap:3px;margin-bottom:20px;">
+          <span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span>
+        </div>
+        <p style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#222;line-height:1.7;margin-bottom:16px;word-break:keep-all;">
+          "패키지와 사용감 모두<br>정돈된 인상이 남아요."
+        </p>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:300;color:#6B5949;line-height:1.8;word-break:keep-all;">
+          집 안에 두어도 어색하지 않고, 반려견용 비누라는 점과 제품의 신뢰감이 동시에 잘 전달됐어요.
+        </p>
+        <div style="margin-top:24px;padding-top:20px;border-top:0.5px solid rgba(107,89,73,0.2);display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#E5C09D;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:#222;font-weight:600;">박</span>
+          </div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:#222;">박수진 님</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:300;color:#6B5949;">말티즈 5살 보호자</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="animate" style="background:#F8F3EA;padding:36px 32px;border-top:2px solid #E5C09D;position:relative;">
+        <div style="display:flex;gap:3px;margin-bottom:20px;">
+          <span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span><span style="color:#E8883A;font-size:18px;">★</span>
+        </div>
+        <p style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#222;line-height:1.7;margin-bottom:16px;word-break:keep-all;">
+          "매일 쓰는 세정 제품이라<br>더 신중했는데 믿음이 갔어요."
+        </p>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:300;color:#6B5949;line-height:1.8;word-break:keep-all;">
+          피부와 생활 환경을 함께 생각한 제품이라는 설명이 명확해서 데일리 케어 제품으로 믿음이 갔습니다.
+        </p>
+        <div style="margin-top:24px;padding-top:20px;border-top:0.5px solid rgba(107,89,73,0.2);display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#E5C09D;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:#222;font-weight:600;">이</span>
+          </div>
+          <div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:#222;">이미경 님</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:300;color:#6B5949;">비숑프리제 2살 보호자</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="FAQ" style="background:#F8F3EA;padding:112px 80px;">
+  <div style="max-width:1240px;margin:0 auto;">
+
+    <!-- Header -->
+    <div style="margin-bottom:64px;">
+      <div class="animate" style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#E8883A;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">FAQ</span>
+      </div>
+      <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:44px;font-weight:400;line-height:1.5;color:#222222;word-break:keep-all;">
+        구매 전에 자주 묻는 질문
+      </h2>
+    </div>
+
+    <!-- FAQ grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(107,89,73,0.12);">
+
+      <!-- Q1 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          멍멍앤코 × Element X 솝은<br>어떤 제품인가요?
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          멍멍앤코와 Element X의 협업으로 완성된 반려견용 데일리 클렌징 솝입니다. 피부와 생활 환경을 함께 생각한 자연 유래 성분으로 만들어졌어요.
+        </p>
+      </div>
+
+      <!-- Q2 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          어떤 반려견에게 잘 맞나요?
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          피부가 민감하거나 트러블이 잦은 반려견에게 특히 적합합니다. 순한 성분으로 강아지 비누를 처음 사용해보는 보호자분께도 안심하고 추천드립니다.
+        </p>
+      </div>
+
+      <!-- Q3 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          사용 방법이 궁금해요.
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          물에 적신 후 손에 거품을 충분히 낸 뒤 반려견의 털에 부드럽게 마사지하듯 세정해 주세요. 깨끗이 헹구면 산뜻하게 마무리됩니다.
+        </p>
+      </div>
+
+      <!-- Q4 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          어디서 구매할 수 있나요?
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          현재 공식 온라인 스토어를 통해 구매하실 수 있습니다. 페이지 내 '제품 둘러보기' 버튼을 통해 바로 이동하실 수 있어요.
+        </p>
+      </div>
+
+      <!-- Q5 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          용량과 가격이 어떻게 되나요?
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          1개 95g(3.35oz) 기준으로 판매되며, 정기 구매 시 할인 혜택이 적용됩니다. 자세한 가격은 제품 페이지에서 확인해 주세요.
+        </p>
+      </div>
+
+      <!-- Q6 -->
+      <div class="animate" style="background:#ffffff;padding:44px 40px;">
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:500;color:#222;margin-bottom:18px;line-height:1.6;word-break:keep-all;">
+          추후 다른 제품도 출시될 예정인가요?
+        </h3>
+        <p style="font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:300;color:#6B5949;line-height:1.9;word-break:keep-all;">
+          네, 멍멍앤코는 데일리 케어 라인업을 지속적으로 확장할 예정입니다. 뉴스레터를 구독하시면 신제품 소식을 가장 먼저 받아보실 수 있어요.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DARK BRAND VALUES                          -->
+<!-- ────────────────────────────────────────── -->
+<section data-screen-label="Brand Promise" id="story" style="background:#222222;padding:120px 80px;">
+  <div style="max-width:1240px;margin:0 auto;display:flex;gap:96px;align-items:center;">
+
+    <!-- LEFT: Headline -->
+    <div style="flex:0 0 42%;">
+      <div class="animate" style="display:flex;align-items:center;gap:14px;margin-bottom:36px;">
+        <div style="width:32px;height:0.5px;background:#6B5949;"></div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;color:#6B5949;text-transform:uppercase;">Our Promise</span>
+      </div>
+      <h2 class="animate" style="font-family:'Noto Serif KR',serif;font-size:46px;font-weight:400;line-height:1.55;color:#E5C09D;word-break:keep-all;text-wrap:pretty;">
+        우리 가족을 위한<br>섬세한 선택.
+      </h2>
+      <div style="width:54px;height:0.5px;background:#6B5949;margin-top:36px;"></div>
+      <!-- Decorative dog watermark -->
+      <div style="margin-top:52px;opacity:0.1;">
+        <svg width="88" height="88" viewBox="0 0 40 40" fill="none">
+          <ellipse cx="28" cy="16" rx="7" ry="10" fill="#E5C09D" transform="rotate(10 28 16)"></ellipse>
+          <ellipse cx="20" cy="26" rx="14" ry="12" fill="#E5C09D"></ellipse>
+          <circle cx="18" cy="16" r="11" fill="#E5C09D"></circle>
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3 Values -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:0;">
+
+      <!-- Value 1 -->
+      <div class="animate" style="display:flex;align-items:flex-start;gap:28px;padding:32px 0;border-bottom:0.5px solid rgba(107,89,73,0.3);">
+        <div style="width:52px;height:52px;flex-shrink:0;border:1px solid rgba(107,89,73,0.55);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5C09D" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div style="padding-top:6px;">
+          <h3 style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#E5C09D;margin-bottom:10px;">자연 유래 성분</h3>
+          <p style="font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:300;color:rgba(229,192,157,0.5);line-height:1.9;word-break:keep-all;">식물성 원료와 자연에서 온 성분만을 사용합니다.</p>
+        </div>
+      </div>
+
+      <!-- Value 2 -->
+      <div class="animate" style="display:flex;align-items:flex-start;gap:28px;padding:32px 0;border-bottom:0.5px solid rgba(107,89,73,0.3);">
+        <div style="width:52px;height:52px;flex-shrink:0;border:1px solid rgba(107,89,73,0.55);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5C09D" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+          </svg>
+        </div>
+        <div style="padding-top:6px;">
+          <h3 style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#E5C09D;margin-bottom:10px;">엄선된 레시피</h3>
+          <p style="font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:300;color:rgba(229,192,157,0.5);line-height:1.9;word-break:keep-all;">수차례 테스트를 통해 반려견 피부에 최적화된 배합.</p>
+        </div>
+      </div>
+
+      <!-- Value 3 -->
+      <div class="animate" style="display:flex;align-items:flex-start;gap:28px;padding:32px 0;">
+        <div style="width:52px;height:52px;flex-shrink:0;border:1px solid rgba(107,89,73,0.55);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5C09D" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3C12 3 4 10 4 16C4 19.3 7.7 22 12 22C16.3 22 20 19.3 20 16C20 10 12 3 12 3Z"></path>
+            <path d="M12 22L12 12" strokeLinecap="round"></path>
+          </svg>
+        </div>
+        <div style="padding-top:6px;">
+          <h3 style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:500;color:#E5C09D;margin-bottom:10px;">지속 가능한 가치</h3>
+          <p style="font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:300;color:rgba(229,192,157,0.5);line-height:1.9;word-break:keep-all;">환경을 생각하는 친환경 포장과 생산 방식을 추구합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────── -->
+<!-- FOOTER                                     -->
+<!-- ────────────────────────────────────────── -->
+<footer data-screen-label="Footer" style="background:#1c1c1c;padding:56px 80px;border-top:1px solid rgba(107,89,73,0.22);">
+  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 15 C28 6, 6 8, 6 21 C6 30, 20 31, 26 25 Z" fill="#6B5949"></path>
+        <circle cx="32" cy="28" r="14" fill="#6B5949"></circle>
+        <ellipse cx="34" cy="44" rx="10" ry="7" fill="#6B5949"></ellipse>
+        <circle cx="27" cy="25" r="2.2" fill="#2a1208"></circle>
+        <circle cx="34" cy="25" r="2.2" fill="#2a1208"></circle>
+        <ellipse cx="30" cy="32" rx="5.5" ry="4" fill="#2a1208"></ellipse>
+      </svg>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:4px;color:#E5C09D;font-weight:600;margin-bottom:4px;">MUNG MUNG &amp; CO.</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#6B5949;letter-spacing:2px;">Every Day is Special</div>
+      </div>
+    </div>
+    <div style="font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:300;color:rgba(229,192,157,0.3);">
+      © 2025 Mung Mung &amp; Co. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}
+}">
+class Component extends DCLogic {
+  componentDidMount() {
+    // Smooth scroll for nav anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Scroll-reveal animations
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.animate').forEach((el, i) => {
+        el.style.transitionDelay = (i % 4) * 80 + 'ms';
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.animate').forEach(el => el.classList.add('visible'));
+    }
+
+    // Header scroll shadow
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.style.boxShadow = '0 4px 32px rgba(0,0,0,0.18)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+  }
+
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
